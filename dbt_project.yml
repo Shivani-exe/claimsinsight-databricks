@@ -1,0 +1,24 @@
+# Keep the actual project and profile names; all analytical SQL retains its own materialization.
+name: claimsinsight_mvp3
+version: '1.0.0'
+config-version: 2
+profile: claimsinsight_mvp3
+
+# Standard project paths; starter examples are intentionally excluded from this branch.
+model-paths: [models]
+analysis-paths: [analyses]
+test-paths: [tests]
+seed-paths: [seeds]
+macro-paths: [macros]
+snapshot-paths: [snapshots]
+clean-targets: [target, dbt_packages]
+
+# Isolate the learning demo through selection tags without renaming its model or seed.
+models:
+  claimsinsight_mvp3:
+    demo:
+      +tags: [demo]
+seeds:
+  claimsinsight_mvp3:
+    incremental_claims_demo:
+      +tags: [demo]

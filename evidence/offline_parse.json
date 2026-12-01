@@ -1,0 +1,70 @@
+{
+  "dbt_version": "1.12.7",
+  "generated_at_utc": "2026-12-01T03:20:41.919173Z",
+  "command": "dbt parse --no-partial-parse --profiles-dir ci --target offline",
+  "offline": true,
+  "models": [
+    {
+      "name": "dim_provider",
+      "materialization": "view",
+      "dependencies": [
+        "model.claimsinsight_mvp3.stg_claims"
+      ],
+      "tags": []
+    },
+    {
+      "name": "fct_claim_segments",
+      "materialization": "view",
+      "dependencies": [
+        "model.claimsinsight_mvp3.stg_claims"
+      ],
+      "tags": []
+    },
+    {
+      "name": "fct_claim_segments_incremental",
+      "materialization": "incremental",
+      "dependencies": [
+        "model.claimsinsight_mvp3.fct_claim_segments"
+      ],
+      "tags": []
+    },
+    {
+      "name": "mart_monthly_spending",
+      "materialization": "table",
+      "dependencies": [
+        "model.claimsinsight_mvp3.stg_claims"
+      ],
+      "tags": []
+    },
+    {
+      "name": "mart_provider_spending",
+      "materialization": "table",
+      "dependencies": [
+        "model.claimsinsight_mvp3.dim_provider",
+        "model.claimsinsight_mvp3.stg_claims"
+      ],
+      "tags": []
+    },
+    {
+      "name": "stg_claims",
+      "materialization": "view",
+      "dependencies": [
+        "source.claimsinsight_mvp3.cms_mvp2.silver_claims_current_mvp2"
+      ],
+      "tags": []
+    },
+    {
+      "name": "incremental_claims_demo_result",
+      "materialization": "incremental",
+      "dependencies": [
+        "seed.claimsinsight_mvp3.incremental_claims_demo"
+      ],
+      "tags": [
+        "demo"
+      ]
+    }
+  ],
+  "test_count": 8,
+  "seed_count": 1,
+  "source_count": 1
+}

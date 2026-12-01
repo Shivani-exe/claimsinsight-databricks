@@ -1,0 +1,49 @@
+{
+  "dbt_version": "1.12.7",
+  "generated_at_utc": "2026-12-01T03:16:05.475460Z",
+  "command": "dbt test --no-partial-parse",
+  "database": "workspace",
+  "schema": "claiminsight_mvp3",
+  "results": [
+    {
+      "unique_id": "test.claimsinsight_mvp3.assert_monthly_spending_reconciles",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.assert_fact_claim_key_unique",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.not_null_fct_claim_segments_claim_id.dffd44d0c0",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.assert_incremental_reconciles",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.not_null_fct_claim_segments_incremental_segment.616d34e68f",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.not_null_fct_claim_segments_incremental_claim_id.be4a9ada59",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.not_null_fct_claim_segments_incremental_event_version.7929480b79",
+      "status": "pass",
+      "failures": 0
+    },
+    {
+      "unique_id": "test.claimsinsight_mvp3.not_null_fct_claim_segments_segment.5665aa6e52",
+      "status": "pass",
+      "failures": 0
+    }
+  ]
+}

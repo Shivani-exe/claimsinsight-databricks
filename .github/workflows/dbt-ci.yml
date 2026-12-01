@@ -1,0 +1,53 @@
+# Validate project structure without using Databricks credentials or warehouse compute.
+name: MVP3 offline dbt parse
+on:
+  push:
+    branches: [feature/mvp3-dbt-claims-analytics]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'models/**'
+      - 'tests/**'
+      - 'seeds/**'
+      - 'macros/**'
+      - 'analyses/**'
+      - 'snapshots/**'
+      - 'ci/**'
+      - 'scripts/**'
+      - 'dbt_project.yml'
+      - 'requirements.txt'
+      - 'packages.yml'
+      - 'dependencies.yml'
+      - '.github/workflows/dbt-ci.yml'
+
+# No write, deployment, or secret permissions are required for parsing.
+permissions:
+  contents: read
+
+# Mirror the original Python major/minor while pinning Core and the Databricks adapter.
+jobs:
+  offline-parse:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install pinned dbt dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Install dbt packages when declared
+        run: |
+          if [ -f packages.yml ] || [ -f dependencies.yml ]; then
+            dbt deps --profiles-dir ci --target offline
+          fi
+      - name: Parse the whole project without a live profile
+        run: dbt parse --no-partial-parse --profiles-dir ci --target offline
+      - name: Check repository links, source integrity, and lineage
+        run: python scripts/check_repository.py

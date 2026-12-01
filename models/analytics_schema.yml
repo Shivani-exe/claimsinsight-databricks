@@ -1,0 +1,24 @@
+# Documentation only: preserve the original model SQL and existing data tests.
+version: 2
+models:
+  - name: stg_claims
+    description: "Staging view over MVP2 current Silver segments, adding claim-through year and month. Grain: claim_id + segment."
+  - name: dim_provider
+    description: "View containing distinct nonnull provider identifiers. Natural-key lookup; no surrogate key or descriptive provider attributes."
+  - name: mart_monthly_spending
+    description: "dbt-managed Delta table by service_year + service_month, built directly from staging. Includes signed net payments and distinct claim/beneficiary counts."
+    columns:
+      - name: service_month
+        description: "Timestamp truncated to the month of claim_through_date; not a payment date."
+      - name: refreshed_at
+        description: "Timestamp when the dbt table was rebuilt."
+  - name: mart_provider_spending
+    description: "dbt-managed Delta table by provider_id, joining dim_provider and stg_claims; includes the provider's rounded percentage of total signed net payment."
+    columns:
+      - name: share_of_total_payment_pct
+        description: "100 * provider net payments / all included providers' net payments, rounded to 2 decimals; NULL if the total is zero."
+  - name: incremental_claims_demo_result
+    description: "Isolated learning model over the tiny demo seed. Incremental MERGE by claim_id + segment accepts higher versions; excluded from routine analytics builds using tag:demo."
+seeds:
+  - name: incremental_claims_demo
+    description: "Three hand-authored TEST identifiers for the incremental learning exercise; not CMS source records. The committed seed contains the final corrected input state."

@@ -1,0 +1,12 @@
+# Non-secret profile for offline parse only. Never use this target for warehouse execution.
+claimsinsight_mvp3:
+  target: offline
+  outputs:
+    offline:
+      type: databricks
+      catalog: workspace
+      schema: claimsinsight_mvp3
+      host: offline-databricks.invalid
+      http_path: /sql/1.0/warehouses/0000000000000000
+      token: offline-placeholder-not-a-credential
+      threads: 1

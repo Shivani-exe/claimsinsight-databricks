@@ -1,0 +1,76 @@
+{
+  "source": "Actual local ClaimsInsight_MVP3 dbt project",
+  "changes": "SQL, existing YAML tests, sources and seed preserved; demo SQL moved under models/demo; starter examples omitted",
+  "files": [
+    {
+      "original_path": "models/dim_provider.sql",
+      "published_path": "models/dim_provider.sql",
+      "sha256_utf8_lf": "40e74bec5e6a7a38aef8f6347f1a5259deb720fc6ca35135a47649f47d39f369"
+    },
+    {
+      "original_path": "models/fact_schema.yml",
+      "published_path": "models/fact_schema.yml",
+      "sha256_utf8_lf": "6959d986069e9eb816632b6403e4adf94a791fc0f9e45aea776f891f115725a8"
+    },
+    {
+      "original_path": "models/fct_claim_segments.sql",
+      "published_path": "models/fct_claim_segments.sql",
+      "sha256_utf8_lf": "e920c59782967bddfb771a5b7dbd3482225184fb0b3e0a7750a308b7dcb0ee22"
+    },
+    {
+      "original_path": "models/fct_claim_segments_incremental.sql",
+      "published_path": "models/fct_claim_segments_incremental.sql",
+      "sha256_utf8_lf": "c908a9d8be31560a7f976e1c28423bdbcbd845f9277c1ce6b99e6ee0cb269cd7"
+    },
+    {
+      "original_path": "models/incremental_claims_demo_result.sql",
+      "published_path": "models/demo/incremental_claims_demo_result.sql",
+      "sha256_utf8_lf": "9c10a8ab81b4d409704c0a6fc0b00e86be336cb19b2c2c46b2b9ea360baa3cac"
+    },
+    {
+      "original_path": "models/incremental_schema.yml",
+      "published_path": "models/incremental_schema.yml",
+      "sha256_utf8_lf": "ada2be529d291b82a6a4753fd2c79c410426d0af5ce8e730dac0b878c9a8f8cb"
+    },
+    {
+      "original_path": "models/mart_monthly_spending.sql",
+      "published_path": "models/mart_monthly_spending.sql",
+      "sha256_utf8_lf": "1e25a9e640081d5cd0cd86596e5d4c966e4f0781c34693d5759f08c63704fdba"
+    },
+    {
+      "original_path": "models/mart_provider_spending.sql",
+      "published_path": "models/mart_provider_spending.sql",
+      "sha256_utf8_lf": "c12ec415695e02aaecd8b5c55400c32f4d520e10b21b32c871d4e169b67a684f"
+    },
+    {
+      "original_path": "models/sources.yml",
+      "published_path": "models/sources.yml",
+      "sha256_utf8_lf": "c84599fad19cfc4b74d28acd98a8941f1cfe8b2b7f2a91cd02a604541d1fc38a"
+    },
+    {
+      "original_path": "models/stg_claims.sql",
+      "published_path": "models/stg_claims.sql",
+      "sha256_utf8_lf": "6fb9c7aea7f302706bff48ca77ef5eb0c65ecb2fbd6d1671fe7b9dc0486092ce"
+    },
+    {
+      "original_path": "tests/assert_fact_claim_key_unique.sql",
+      "published_path": "tests/assert_fact_claim_key_unique.sql",
+      "sha256_utf8_lf": "208c5556e02dc7534a8d3e5e5949910d1e76d1ff1f88c93145319a4dabcb389f"
+    },
+    {
+      "original_path": "tests/assert_incremental_reconciles.sql",
+      "published_path": "tests/assert_incremental_reconciles.sql",
+      "sha256_utf8_lf": "5f4902f9cbda6999bef312007ba6e9e38ec46e37417b0e150b7847ede4fd3b5d"
+    },
+    {
+      "original_path": "tests/assert_monthly_spending_reconciles.sql",
+      "published_path": "tests/assert_monthly_spending_reconciles.sql",
+      "sha256_utf8_lf": "2518a20ea6c0d72b2526294c95878d1c6626fa42a175fbefd99aee57aa98b87f"
+    },
+    {
+      "original_path": "seeds/incremental_claims_demo.csv",
+      "published_path": "seeds/incremental_claims_demo.csv",
+      "sha256_utf8_lf": "25fd50cf6a561bbf295f52c033ceb0ce3f9e9c4459beb0d23b18cfb6bce6c6ee"
+    }
+  ]
+}

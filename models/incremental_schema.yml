@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fct_claim_segments_incremental
+    description: "Incrementally maintained CMS claim segments"
+    columns:
+      - name: claim_id
+        data_tests:
+          - not_null
+
+      - name: segment
+        data_tests:
+          - not_null
+
+      - name: event_version
+        data_tests:
+          - not_null

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: cms_mvp2
+    description: "Validated CMS synthetic claims from MVP2"
+    database: workspace
+    schema: claimsinsight_cms_mvp2
+    tables:
+      - name: silver_claims_current_mvp2
+        description: "Current validated claim segments"

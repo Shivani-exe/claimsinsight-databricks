@@ -1,0 +1,122 @@
+{
+  "captured_at_utc": "2026-12-01T03:16:16.596349+00:00",
+  "actual_destination": "workspace.claiminsight_mvp3",
+  "requested_destination": "workspace.claimsinsight_mvp3",
+  "scope": "Read-only existing objects; no dbt build, seed or MERGE executed",
+  "queries": {
+    "source_baseline": {
+      "sql": "SELECT COUNT(*) AS claim_segments,SUM(paid_amount) AS net_payments,COUNT(DISTINCT provider_id) AS providers,COUNT(DISTINCT beneficiary_id) AS beneficiaries FROM workspace.claimsinsight_cms_mvp2.silver_claims_current_mvp2",
+      "rows": [
+        {
+          "claim_segments": "38803",
+          "net_payments": "377480600.00",
+          "providers": "2518",
+          "beneficiaries": "28024"
+        }
+      ]
+    },
+    "fact_baseline": {
+      "sql": "SELECT COUNT(*) AS claim_segments,SUM(paid_amount) AS net_payments,COUNT(DISTINCT provider_id) AS providers,COUNT(DISTINCT beneficiary_id) AS beneficiaries,COUNT(*)-COUNT(DISTINCT STRUCT(claim_id,segment)) AS duplicate_keys,COUNT_IF(claim_through_date IS NULL) AS missing_dates FROM workspace.claiminsight_mvp3.fct_claim_segments",
+      "rows": [
+        {
+          "claim_segments": "38803",
+          "net_payments": "377480600.00",
+          "providers": "2518",
+          "beneficiaries": "28024",
+          "duplicate_keys": "0",
+          "missing_dates": "0"
+        }
+      ]
+    },
+    "yearly_reporting": {
+      "sql": "SELECT service_year,SUM(claim_segments) AS claim_segments,SUM(net_payments) AS net_payments FROM workspace.claiminsight_mvp3.mart_monthly_spending GROUP BY service_year ORDER BY service_year",
+      "rows": [
+        {
+          "service_year": "2009",
+          "claim_segments": "24887",
+          "net_payments": "240375470.00"
+        },
+        {
+          "service_year": "2010",
+          "claim_segments": "13916",
+          "net_payments": "137105130.00"
+        }
+      ]
+    },
+    "monthly_reporting": {
+      "sql": "SELECT COUNT(*) AS reporting_rows,SUM(claim_segments) AS claim_segments,SUM(net_payments) AS net_payments FROM workspace.claiminsight_mvp3.mart_monthly_spending",
+      "rows": [
+        {
+          "reporting_rows": "24",
+          "claim_segments": "38803",
+          "net_payments": "377480600.00"
+        }
+      ]
+    },
+    "provider_reporting": {
+      "sql": "SELECT COUNT(*) AS provider_rows,SUM(claim_segments) AS claim_segments,SUM(net_payments) AS net_payments,COUNT(*)-COUNT(DISTINCT provider_id) AS duplicate_provider_keys FROM workspace.claiminsight_mvp3.mart_provider_spending",
+      "rows": [
+        {
+          "provider_rows": "2518",
+          "claim_segments": "38803",
+          "net_payments": "377480600.00",
+          "duplicate_provider_keys": "0"
+        }
+      ]
+    },
+    "provider_dimension": {
+      "sql": "SELECT COUNT(*) AS rows,COUNT(DISTINCT provider_id) AS distinct_providers,COUNT_IF(provider_id IS NULL) AS missing_provider_id FROM workspace.claiminsight_mvp3.dim_provider",
+      "rows": [
+        {
+          "rows": "2518",
+          "distinct_providers": "2518",
+          "missing_provider_id": "0"
+        }
+      ]
+    },
+    "incremental_fact": {
+      "sql": "SELECT COUNT(*) AS rows,SUM(paid_amount) AS net_payments,COUNT(*)-COUNT(DISTINCT STRUCT(claim_id,segment)) AS duplicate_keys,COUNT_IF(event_version=2) AS version2_rows FROM workspace.claiminsight_mvp3.fct_claim_segments_incremental",
+      "rows": [
+        {
+          "rows": "38803",
+          "net_payments": "377480600.00",
+          "duplicate_keys": "0",
+          "version2_rows": "10"
+        }
+      ]
+    },
+    "demo_final_rows": {
+      "sql": "SELECT claim_id,segment,paid_amount,event_version FROM workspace.claiminsight_mvp3.incremental_claims_demo_result ORDER BY claim_id",
+      "rows": [
+        {
+          "claim_id": "TEST001",
+          "segment": "1",
+          "paid_amount": "4500.00",
+          "event_version": "2"
+        },
+        {
+          "claim_id": "TEST002",
+          "segment": "1",
+          "paid_amount": "3000.00",
+          "event_version": "1"
+        },
+        {
+          "claim_id": "TEST003",
+          "segment": "1",
+          "paid_amount": "2000.00",
+          "event_version": "1"
+        }
+      ]
+    },
+    "demo_totals": {
+      "sql": "SELECT COUNT(*) AS rows,SUM(paid_amount) AS net_payments,COUNT(*)-COUNT(DISTINCT STRUCT(claim_id,segment)) AS duplicate_keys FROM workspace.claiminsight_mvp3.incremental_claims_demo_result",
+      "rows": [
+        {
+          "rows": "3",
+          "net_payments": "9500.00",
+          "duplicate_keys": "0"
+        }
+      ]
+    }
+  }
+}

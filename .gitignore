@@ -1,0 +1,33 @@
+# Keep live credentials and private connection profiles out of Git.
+.env
+.env.*
+profiles.yml
+!ci/profiles.yml
+.dbt/
+.databricks/
+.databrickscfg
+*token-cache*
+*.pem
+*.key
+
+# Exclude generated dbt artifacts and local environments.
+.venv/
+venv/
+target/
+logs/
+dbt_packages/
+.user.yml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# No CMS input or large exported datasets; keep only the explicit tiny synthetic demo seed.
+*.csv
+!seeds/incremental_claims_demo.csv
+*.parquet
+*.zip
+work/
